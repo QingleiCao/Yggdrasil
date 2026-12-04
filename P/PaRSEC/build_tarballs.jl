@@ -201,6 +201,14 @@ for platform in all_platforms
         platform_script = script
     end
 
+    # MPICH and MPIABI require Hwloc, which requires XML2. XML2_jll 2.15.5 and later (built
+    # with BinaryBuilder2) reference musl 1.2 time64 symbols (`__stat_time64` etc.) on 32-bit
+    # musl, which our musl sysroot lacks, so CMake's MPI test link fails. Build against the
+    # previous XML2 instead, as H/HDF5 and P/P4est do.
+    if Sys.islinux(platform) && libc(platform) == "musl" && nbits(platform) == 32
+        push!(deps, BuildDependency(PackageSpec(; name="XML2_jll", version=v"2.15.4+0")))
+    end
+
     build_tarballs(ARGS, name, version, sources, platform_script, [platform],
                    products, deps;
                    augment_platform_block,
