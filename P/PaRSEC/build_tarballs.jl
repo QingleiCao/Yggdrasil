@@ -209,10 +209,11 @@ for platform in all_platforms
         push!(deps, BuildDependency(PackageSpec(; name="XML2_jll", version=v"2.15.4+0")))
     end
 
+    # julia_compat 1.10: MPI.augment_platforms adds MPICH_jll 5, which requires Julia 1.10.
     build_tarballs(ARGS, name, version, sources, platform_script, [platform],
                    products, deps;
                    augment_platform_block,
-                   julia_compat="1.6",
+                   julia_compat="1.10",
                    preferred_gcc_version=v"9",
                    lazy_artifacts=true)
 end
