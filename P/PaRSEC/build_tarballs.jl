@@ -10,14 +10,15 @@ include(joinpath(YGGDRASIL_DIR, "platforms", "mpi.jl"))
 name = "PaRSEC"
 # A commit of PaRSEC's master branch, which reports itself as 4.1.0: master has no
 # release number, and a 4.1 release will be 4.1.YYMM. It has DTD fixes that 4.0.2411
-# lacks (ICLDisco/parsec#830 among them), builds with CUDA 13 and installs parsec_hwloc.h,
-# which the installed headers include.
+# lacks (ICLDisco/parsec#830 among them, and the one for a DTD task on one GPU that read
+# a stale copy of data written on another GPU), builds with CUDA 13 and installs
+# parsec_hwloc.h, which the installed headers include.
 version = v"4.1.0"
 
 # Collection of sources required to complete build
 sources = [
     GitSource("https://github.com/ICLDisco/parsec.git",
-              "3bc02c28f7d2d311ee5761d3ea6e0742bf95973a"),
+              "0d7484c5f9b5bbb5d3feae64fc9638a83346fd23"),
     DirectorySource("./bundled"),
 ]
 
